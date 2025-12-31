@@ -1,0 +1,21 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { App } from "../components/canvas/App";
+import { css } from "../../styled-system/css";
+---
+
+<Layout bodyClass={css({ bg: "brand.red" })}>
+  <div
+    class={css({
+      position: "fixed",
+      zIndex: 0 /* 一番奥に描画 */,
+      top: 0,
+      left: 0,
+      width: "full",
+      height: "full",
+    })}
+  >
+    <App client:only="react" />
+  </div>
+  <div id="overlay-root" class={css({ zIndex: 1, position: "relative" })}></div>
+</Layout>

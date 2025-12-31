@@ -1,0 +1,65 @@
+---
+import { Image } from "astro:assets";
+import { css } from "../../styled-system/css";
+
+interface Props {
+  role: string;
+  name: string;
+  affiliation: string;
+  comment?: string;
+  image: ImageMetadata;
+  reversed?: true;
+}
+
+const { role, name, affiliation, comment, image, reversed } = Astro.props;
+---
+
+<div
+  class={css({
+    display: "flex",
+    gap: 10,
+    alignItems: "center",
+    flexDirection: { base: "column", sm: reversed ? "row-reverse" : "row" },
+  })}
+>
+  {
+    image && (
+      <div
+        class={css({
+          width: { base: "full", sm: "50%" },
+          flexGrow: 1,
+          flexShrink: 0,
+        })}
+      >
+        <Image
+          alt={`${name}`}
+          src={image}
+          class={css({
+            aspectRatio: "16 / 9",
+            objectFit: "cover",
+            width: "full",
+          })}
+        />
+      </div>
+    )
+  }
+  <div class={css({ display: "grid", gap: 8, gridRow: 1 })}>
+    <div
+      class={css({
+        display: "grid",
+        columnGap: 8,
+        gridTemplateColumns: "max-content 1fr",
+        alignItems: "center",
+      })}
+    >
+      <div
+        class={css({ color: "brand.red", fontWeight: "bold", fontSize: 20 })}
+      >
+        {role}
+      </div>
+      <h2 class={css({ fontSize: 36 })}>{name}</h2>
+      <div class={css({ gridColumn: "2" })}>{affiliation}</div>
+    </div>
+    {comment && <p>{comment}</p>}
+  </div>
+</div>

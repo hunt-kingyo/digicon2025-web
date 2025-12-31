@@ -1,0 +1,107 @@
+---
+import { css } from "../../styled-system/css";
+import ProfileCard from "../components/ProfileCard.astro";
+import Layout from "../layouts/Layout.astro";
+
+import ochyai from "../assets/profile_images/image 1.png";
+import mihiro from "../assets/profile_images/mihiro.jpg";
+
+const members: { role: string; name: string }[] = [
+  { name: "山本 詩温", role: "ポスターデザイン" },
+  { name: "平井 大暉", role: "ポスターデザイン" },
+
+  { name: "大隈 慧寧", role: "ウェブサイト" },
+  { name: "長野 由依", role: "ウェブサイト" },
+  { name: "駒谷 昌輝", role: "ウェブサイト" },
+  { name: "和田 悠輝", role: "ウェブサイト" },
+  { name: "窪寺 瑛太郎", role: "ウェブサイト" },
+
+  { name: "永田 大智", role: "キャプション" },
+
+  { name: "多田 瑛海", role: "広報" },
+  { name: "吉松 和輝", role: "広報" },
+
+  { name: "半澤 玲奈", role: "設営" },
+  { name: "篠原 理玖", role: "設営" },
+  { name: "関根 理人", role: "設営" },
+  { name: "堀内 優希", role: "設営" },
+  { name: "幡 優成", role: "設営" },
+  { name: "相澤 つぐみ", role: "設営" },
+  { name: "張 遥", role: "設営" },
+  { name: "郷 由稀斗", role: "設営" },
+  { name: "平塚 温大", role: "設営" },
+  { name: "橋爪 陸人", role: "設営" },
+  { name: "袴田 椋太", role: "設営" },
+  { name: "渡邉 慶活", role: "設営" },
+];
+---
+
+<Layout bodyClass={css({ background: "#EDEDED" })}>
+  <div
+    class={css({
+      color: "#363636",
+      maxWidth: "980px",
+      marginInline: "auto",
+      display: "grid",
+      gap: "160px",
+      padding: "100px 32px",
+    })}
+  >
+    <h1
+      class={css({
+        fontSize: 32,
+        textTransform: "uppercase",
+        fontFamily: "Istok Web, sans-serif",
+        fontWeight: "bold",
+      })}
+    >
+      Credits
+    </h1>
+    <ProfileCard
+      image={ochyai}
+      role="指導教員"
+      name="落合 陽一"
+      affiliation="筑波大学 図書館情報メディア系 准教授"
+    />
+
+    <ProfileCard
+      role="プロデューサ"
+      name="山田 美浩"
+      affiliation="筑波大学 情報メディア創成学類3年"
+      comment="私たちが今、「創造」するのは、かつて心を動かされた「好き」があったから。この展示では、作家たちの原点となった「好き」の瞬間を時系列で辿ります。来場者の皆さんも、自分の「好き」のはじまりを思い出しながら、創造の種が芽吹く瞬間の尊さを感じていただければ嬉しいです。"
+      image={mihiro}
+      reversed
+    />
+    <div
+      class={css({
+        display: "grid",
+        gridTemplateColumns: {
+          base: "repeat(2, max-content)",
+          sm: "repeat(4, max-content)",
+        },
+        gap: 8,
+        justifyContent: "space-between",
+      })}
+    >
+      {
+        members.map((member) => (
+          <div
+            class={css({
+              fontWeight: "bold",
+              fontSize: 20,
+            })}
+          >
+            <div
+              class={css({
+                color: "brand.red",
+              })}
+            >
+              {member.role}
+            </div>
+            <div>{member.name}</div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</Layout>
